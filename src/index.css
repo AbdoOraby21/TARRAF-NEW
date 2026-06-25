@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", "Cairo", serif;
+  --font-sans: "Cairo", "Inter", sans-serif;
+
+  --color-forest: #0F2E20;
+  --color-forest-light: #1B4A33;
+  --color-forest-dark: #0A2018;
+  --color-gold: #C9A45C;
+  --color-gold-light: #DDBE7E;
+  --color-cream: #F2E8D5;
+  --color-cream-bg: #FAF7F1;
+
+  --animate-fadeUp: fadeUp 0.7s ease both;
+  --animate-fadeIn: fadeIn 0.6s ease both;
+  --animate-slideDown: slideDown 0.3s ease both;
+  --animate-scaleIn: scaleIn 0.5s ease both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-pulse-gold: pulseGold 2s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 164, 92, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(201, 164, 92, 0); }
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Cairo", "Inter", sans-serif;
+  background-color: #0F2E20;
+  color: #1A1A1A;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #C9A45C;
+  color: #0F2E20;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0A2018;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A45C;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #DDBE7E;
+}
+
+/* Gallery lightbox overlay */
+.lightbox-overlay {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Gradient text helper */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #C9A45C 0%, #DDBE7E 50%, #C9A45C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
