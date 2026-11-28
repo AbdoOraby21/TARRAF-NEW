@@ -1,4 +1,5 @@
 import type { CopyType } from '../data';
+import DevCredit from './DevCredit';
 import { LOGO_SRC, PHONE_NUMBERS, PORTFOLIO_URL, WHATSAPP_NUMBER } from '../data';
 
 export default function Footer({ t }: { t: CopyType }) {
@@ -65,6 +66,8 @@ export default function Footer({ t }: { t: CopyType }) {
             </a>
           </p>
         </div>
+
+        <DevCredit className="mt-8" />
       </div>
     </footer>
   );
